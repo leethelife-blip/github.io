@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Mobile Menu Logic (Copied from index.html for consistency in static site) */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: 0.25s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 9px;
+        }
+
+        .hamburger span:nth-child(3) {
+            top: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            #menu-check {
+                display: none;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(1) {
+                top: 9px;
+                transform: rotate(45deg);
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(3) {
+                top: 9px;
+                transform: rotate(-45deg);
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+            }
+
+            #menu-check:checked~.nav-links {
+                right: 0;
+            }
+        }
+
+        /* About Specific Styles */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .container-box {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .content {
+            padding: 20px 30px;
+            background: var(--bg-card);
+            border: var(--card-border);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Mobile Timeline */
+        @media screen and (max-width: 600px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .container-box {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Portable<span class="gradient-text">IO</span></div>
+                <input type="checkbox" id="menu-check" class="menu-toggle">
+                <label for="menu-check" class="hamburger"><span></span><span></span><span></span></label>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding-top: 150px;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 class="gradient-text" style="font-size: 3rem;">About Me</h1>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">
+                    Passionate about creating intuitive and dynamic user experiences.
+                    I specialize in front-end development with a keen eye for design.
+                </p>
+            </div>
+
+            <div
+                style="display: flex; gap: 4rem; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 4rem;">
+                <!-- Placeholder for profile image -->
+                <div class="glass-card"
+                    style="width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(45deg, #333, #111);"></div>
+                </div>
+
+                <div style="flex: 1; min-width: 300px;">
+                    <h2>My Journey</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                        I started my coding journey 3 years ago and have been hooked ever since.
+                        I love solving complex problems and turning ideas into reality using code.
+                    </p>
+                    <p style="margin-bottom: 2rem; color: var(--text-muted);">
+                        My mission is to build accessible and perfomant web applications that users love to use.
+                    </p>
+
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <h3 class="gradient-text" style="margin-bottom: 0;">3+</h3>
+                            <small style="color: var(--text-muted);">Years Experience</small>
+                        </div>
+                        <div>
+                            <h3 class="gradient-text" style="margin-bottom: 0;">17+</h3>
+                            <small style="color: var(--text-muted);">Projects Completed</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education / Employment -->
+            <h2 style="text-align: center;">Education</h2>
+            <div class="timeline">
+                <div class="container-box left">
+                    <div class="content">
+                        <h3>Bachelor in Robotics and Automation</h3>
+                        <p style="color: var(--accent-secondary); font-size: 0.9rem;">2023 - 2027</p>
+                        <p style="margin-top: 10px; color: var(--text-muted);">Manakula Vinayagar Institute of Technology</p>
+                    </div>
+                </div>
+                <div class="container-box right">
+                    <div class="content">
+                        <h3>Web Certification</h3>
+                        <p style="color: var(--accent-secondary); font-size: 0.9rem;">2023</p>
+                        <p style="margin-top: 10px; color: var(--text-muted);">Frontend Masters Course</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PortableIO. Designed with HTML & CSS.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

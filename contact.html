@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Mobile Menu (Consistency) */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: 0.25s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 9px;
+        }
+
+        .hamburger span:nth-child(3) {
+            top: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            #menu-check {
+                display: none;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(1) {
+                top: 9px;
+                transform: rotate(45deg);
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(3) {
+                top: 9px;
+                transform: rotate(-45deg);
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+            }
+
+            #menu-check:checked~.nav-links {
+                right: 0;
+            }
+        }
+
+        /* Contact Styles */
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info,
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--accent-secondary);
+            color: #000;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Portable<span class="gradient-text">IO</span></div>
+                <input type="checkbox" id="menu-check" class="menu-toggle">
+                <label for="menu-check" class="hamburger"><span></span><span></span><span></span></label>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding-top: 150px;">
+            <div style="text-align: center;">
+                <h1 class="gradient-text" style="font-size: 3rem;">Get In Touch</h1>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">
+                    Have a project in mind or just want to say hi? Feel free to send me a message.
+                </p>
+            </div>
+
+            <div class="contact-container">
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Contact Information</h3>
+
+                        <div style="margin-bottom: 2rem;">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Email</p>
+                            <p style="font-size: 1.1rem;">nachammai567@gmail.com</p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Location</p>
+                            <p style="font-size: 1.1rem;">Bangalore, India</p>
+                        </div>
+
+                        <div style="margin-bottom: 0;">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Socials</p>
+                            <div class="social-links">
+                                <a href="#" class="social-btn">GH</a>
+                                <a href="#" class="social-btn">LI</a>
+                                <a href="#" class="social-btn">X</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <form action="#" class="glass-card" style="padding: 2rem;">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Send
+                            Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PortableIO. Designed with HTML & CSS.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

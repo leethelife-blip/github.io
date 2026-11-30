@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Mobile Menu (Consistency) */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: 0.25s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 9px;
+        }
+
+        .hamburger span:nth-child(3) {
+            top: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            #menu-check {
+                display: none;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(1) {
+                top: 9px;
+                transform: rotate(45deg);
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #menu-check:checked~.hamburger span:nth-child(3) {
+                top: 9px;
+                transform: rotate(-45deg);
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+            }
+
+            #menu-check:checked~.nav-links {
+                right: 0;
+            }
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            position: relative;
+            group: 'card';
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .project-image {
+            height: 200px;
+            width: 100%;
+            background: #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Placeholder Gradients for images */
+        .img-1 {
+            background: linear-gradient(45deg, #FF6B6B, #556270);
+        }
+
+        .img-2 {
+            background: linear-gradient(45deg, #4ECDC4, #556270);
+        }
+
+        .img-3 {
+            background: linear-gradient(45deg, #f7ff00, #db36a4);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--text-muted);
+        }
+
+        .project-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .link-icon {
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        .link-icon:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Portable<span class="gradient-text">IO</span></div>
+                <input type="checkbox" id="menu-check" class="menu-toggle">
+                <label for="menu-check" class="hamburger"><span></span><span></span><span></span></label>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding-top: 150px;">
+            <div style="text-align: center;">
+                <h1 class="gradient-text" style="font-size: 3rem;">Recent Work</h1>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">
+                    Here are some of the projects I've worked on recently.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image img-1"></div>
+                    <div class="project-content">
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <h3>E-Commerce Dashboard</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">
+                            A responsive dashboard layout with complex grid structures and data visualization panels.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" class="link-icon">View Live →</a>
+                            <a href="#" class="link-icon">Github →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image img-2"></div>
+                    <div class="project-content">
+                        <div class="tags">
+                            <span class="tag">Design</span>
+                            <span class="tag">Animation</span>
+                        </div>
+                        <h3>Finance Landing Page</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">
+                            Modern landing page featuring scroll animations and glassmorphism cards.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" class="link-icon">View Live →</a>
+                            <a href="#" class="link-icon">Github →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image img-3"></div>
+                    <div class="project-content">
+                        <div class="tags">
+                            <span class="tag">Frontend</span>
+                            <span class="tag">Portfolio</span>
+                        </div>
+                        <h3>Personal Blog</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">
+                            Minimalist blog theme with dark mode support and optimized typography.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" class="link-icon">View Live →</a>
+                            <a href="#" class="link-icon">Github →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PortableIO. Designed with HTML & CSS.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

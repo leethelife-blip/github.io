@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Mobile Menu specific CSS (Checkbox Hack) -->
+    <style>
+        /* Mobile Menu Logic (CSS Only) */
+        .menu-toggle {
+            display: none;
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1002;
+        }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: 0.25s ease-in-out;
+        }
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 9px; }
+        .hamburger span:nth-child(3) { top: 18px; }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            
+            /* Hidden Checkbox to trigger menu */
+            #menu-check { display: none; }
+            
+            /* Transform Hamburger to X */
+            #menu-check:checked ~ .hamburger span:nth-child(1) {
+                top: 9px; transform: rotate(45deg);
+            }
+            #menu-check:checked ~ .hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+            #menu-check:checked ~ .hamburger span:nth-child(3) {
+                top: 9px; transform: rotate(-45deg);
+            }
+
+            /* Mobile Menu Overlay */
+            .nav-links {
+                display: flex; /* Reset display none from style.css */
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            }
+            
+            #menu-check:checked ~ .nav-links {
+                right: 0;
+            }
+        }
+        
+        /* Hero Visual - CSS Orb Animation */
+        .hero-visual {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-primary);
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: var(--accent-secondary);
+            bottom: 0px;
+            right: 0;
+            animation-delay: -3s;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse; /* Text on top, visual on bottom? Actually let's just stack */
+                text-align: center;
+                gap: 50px;
+            }
+            .hero-visual {
+                width: 300px;
+                height: 300px;
+            }
+            .orb-1 { width: 200px; height: 200px; }
+            .orb-2 { width: 180px; height: 180px; }
+            
+            .cta-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    Portable<span class="gradient-text">IO</span>
+                </div>
+                
+                <!-- Mobile Interactions -->
+                <input type="checkbox" id="menu-check" class="menu-toggle">
+                <label for="menu-check" class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" style="display: flex; align-items: center; justify-content: center;">
+            <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                
+                <!-- Text Content -->
+                <div class="hero-text" style="flex: 1; min-width: 300px; animation: fadeIn 1s ease-out;">
+                    <h4 style="color: var(--accent-secondary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;">Welcome</h4>
+                    <h1 style="font-size: 4rem; margin-bottom: 1.5rem; line-height: 1.1;">
+                               I'm Nachammai.N<br>
+                        <span class="gradient-text">Full-Stack Developer building scalable, user-centric web applications.</span>
+                    </h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 500px;">
+                       I’m a pre-final year engineering student passionate about full-stack development and problem-solving.
+I build responsive web applications and enjoy working across both frontend and backend.
+Through projects like login authentication systems and to-do applications, I focus on writing clean, practical code.
+I’m continuously learning and improving to become a strong software engineer.
+                    </p>
+                    
+                    <div class="cta-group" style="display: flex; gap: 1rem;">
+                        <a href="projects.html" class="btn btn-primary">View Projects</a>
+                        <a href="contact.html" class="btn btn-outline">Contact Me</a>
+                    </div>
+                </div>
+
+                <!-- Visual Content -->
+                <div class="hero-visual">
+                    <div class="orb orb-1"></div>
+                    <div class="orb orb-2"></div>
+                    <!-- We can add a profile image overlay here later if user provides one -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PortableIO. Designed with HTML & CSS.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
